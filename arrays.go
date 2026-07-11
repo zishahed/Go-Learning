@@ -47,6 +47,6 @@ func arrays() {
 	fmt.Println(mySlice)
 }
 
-func main() {
-	arrays()
-}
+// func main() {
+// 	arrays()
+// }
