@@ -1,8 +1,12 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
-func strings() {
+// Strings are immutable, cannot modify once created
+func stringss() {
 	var myString string = "résumé"
 	fmt.Println(myString[0]) // we will get 114, ASCII for `r`
 	fmt.Println(myString[1]) // that's not even in ASCII, so why 195?
@@ -29,8 +33,17 @@ func strings() {
 	var myRune = []rune("résumé")
 	fmt.Println(myRune[1]) // we correctly get 233, it's Unicode value
 	fmt.Printf("%v, %T", myRune[1], myRune[1])
+
+	// String building
+	var strSlice = []string{"s", "h", "a", "h", "e", "d"}
+	var strBuilder strings.Builder // requires "strings" package
+	for i := range strSlice {
+		strBuilder.WriteString(strSlice[i])
+	}
+	myString = strBuilder.String()
+	fmt.Printf("\n%s", myString)
 }
 
-func main() {
-	strings()
-}
+// func main() {
+// 	stringss()
+// }
